@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PharmaCare - Login/Register</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-image:url('tablets.background.jpg');
+      background-size: cover;
+      background-repeat: no repeat;
+      background-attachment: fixed;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items:  left ;
+      padding-left: 200px; 
+      justify-content: center;
+      height: 100vh;
+    }
+
+    h1 {
+      color: #004080;
+      margin-bottom: 20px;
+    }
+
+    .tabs {
+      margin-bottom: 20px;
+    }
+
+    .tabs button {
+      padding: 10px 20px;
+      margin: 0 5px;
+      border: none;
+      background-color: #007bff;
+      color: white;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .tabs button.active {
+      background-color: #0056b3;
+    }
+
+    .form-container {
+      background: white;
+      padding: 25px 30px;
+      border-radius: 8px;
+      box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+      width: 300px;
+    }
+
+    form {
+      display: none;
+      flex-direction: column;
+    }
+
+    form.active {
+      display: flex;
+    }
+
+    input {
+      margin-bottom: 15px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    button[type="submit"] {
+      background-color: #007bff;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #0056b3;
+    }
+
+    .message {
+      margin-top: 10px;
+      font-size: 14px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+    
+  <h1>Welcome to PharmaCare</h1>
+  <div class="tabs">
+    <button id="loginTab" class="active">Login</button>
+    <button id="registerTab">Register</button>
+  </div>
+
+  <div class="form-container">
+    <!-- Login Form -->
+    <form id="loginForm" class="active">
+      <input type="email" id="loginEmail" placeholder="Enter email" required />
+      <input type="password" id="loginPassword" placeholder="Enter password" required /> 
+      <button type="submit">Login</button>
+      <div class="message" id="loginMessage"></div>
+    </form>
+
+    <!-- Register Form -->
+    <form id="registerForm">
+      <input type="email" id="regEmail" placeholder="Enter email" required />
+      <input type="password" id="regPassword" placeholder="Enter password" required />
+      <button type="submit">Register</button>
+      <div class="message" id="registerMessage"></div>
+    </form>
+  </div>
+   <a href="index1.html"></a>
+   <a href="payment.html"></a>
+    
+  <script>
+    // Tab toggle logic
+    const loginTab = document.getElementById("loginTab");
+    const registerTab = document.getElementById("registerTab");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+
+    loginTab.onclick = () => {
+      loginTab.classList.add("active");
+      registerTab.classList.remove("active");
+      loginForm.classList.add("active");
+      registerForm.classList.remove("active");
+    };
+
+    registerTab.onclick = () => {
+      registerTab.classList.add("active");
+      loginTab.classList.remove("active");
+      registerForm.classList.add("active");
+      loginForm.classList.remove("active");
+    };
+
+    // Register
+    document.getElementById("registerForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = document.getElementById("regEmail").value;
+      const password = document.getElementById("regPassword").value;
+
+      // Save to local storage
+      localStorage.setItem("userEmail", email);
+      localStorage.setItem("userPassword", password);
+
+      document.getElementById("registerMessage").style.color = "green";
+      document.getElementById("registerMessage").textContent = "Registered successfully! Redirecting...";
+
+      // Redirect to pharmastore.html
+      setTimeout(() => window.location.href = "index1.html", 1000);
+    });
+
+    // Login
+    document.getElementById("loginForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+
+      const storedEmail = localStorage.getItem("userEmail");
+      const storedPassword = localStorage.getItem("userPassword");
+
+      if (email === storedEmail && password === storedPassword) {
+        document.getElementById("loginMessage").style.color = "green";
+        document.getElementById("loginMessage").textContent = "Login successful! Redirecting...";
+        setTimeout(() => window.location.href = "index1.html", 1000);
+      } else {
+        document.getElementById("loginMessage").style.color = "red";
+        document.getElementById("loginMessage").textContent = "Invalid email or password.";
+      }
+    });
+  </script>
+  <!-- SHOP NOW BUTTON LOGIC -->
+<script>
+  // Login form logic here
+
+  // SHOP NOW BUTTON LOGIC
+  function handleShopNow() {
+    const email = localStorage.getItem("userEmail");
+    const password = localStorage.getItem("userPassword");
+
+    if (email && password) {
+      window.location.href = "payment.html";
+    } else {
+      alert("Please login or register first to shop.");
+    }
+  }
+</script>
+
+
+</body>
+</html>
