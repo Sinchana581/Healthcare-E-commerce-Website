@@ -63,7 +63,7 @@ Healthcare-E-commerce-Website/
 
 ### 💊 Product Page
 
-(Outputs.png)
+(Outputs.png.jpeg)
 
 ---
 
